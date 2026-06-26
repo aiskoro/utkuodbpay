@@ -1,0 +1,134 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Inter:wght@400;500&display=swap');
+  .bc-root{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1rem;font-family:'Inter',sans-serif;}
+  .bc-card{width:380px;background:#FEFEFE;border-radius:16px;border:1px solid rgba(4,71,118,0.12);box-shadow:0 8px 40px rgba(4,71,118,0.13),0 2px 8px rgba(4,71,118,0.08);animation:bc-rise 0.6s cubic-bezier(0.22,1,0.36,1) both;}
+  @keyframes bc-rise{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+  .bc-header{background:#044776;padding:1.5rem 2rem 1.35rem;display:flex;align-items:center;justify-content:space-between;border-radius:16px 16px 0 0;}
+  .bc-logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.45rem;letter-spacing:0.04em;line-height:1;color:#FEFEFE;}
+  .bc-logo span{color:#EA3A2C;}
+  .bc-tagline{font-size:0.6rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:rgba(232,240,247,0.7);border:1px solid rgba(232,240,247,0.22);padding:0.22rem 0.65rem;border-radius:100px;}
+  .bc-stripe{height:3px;background:#EA3A2C;}
+  .bc-identity{padding:1.75rem 2rem 1.5rem;border-bottom:1px solid rgba(4,71,118,0.08);}
+  .bc-accent{display:flex;gap:3px;margin-bottom:1rem;}
+  .bc-accent-navy{width:28px;height:3px;background:#044776;border-radius:2px;}
+  .bc-accent-red{width:10px;height:3px;background:#EA3A2C;border-radius:2px;}
+  .bc-name{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.6rem;color:#044776;line-height:1.1;margin-bottom:0.35rem;}
+  .bc-title{font-size:0.72rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:#065A96;opacity:0.75;}
+  .bc-contacts{padding:1.25rem 2rem 0;display:flex;flex-direction:column;gap:0.5rem;}
+  .bc-row{display:flex;align-items:center;gap:0.85rem;padding:0.55rem 0.65rem;margin:0 -0.65rem;border-radius:10px;text-decoration:none;color:inherit;transition:background 0.18s;cursor:pointer;}
+  .bc-row:hover{background:rgba(4,71,118,0.05);}
+  .bc-icon{width:34px;height:34px;border-radius:8px;background:rgba(4,71,118,0.07);border:1px solid rgba(4,71,118,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.18s,border-color 0.18s;}
+  .bc-row:hover .bc-icon{background:rgba(4,71,118,0.12);border-color:rgba(4,71,118,0.2);}
+  .bc-icon svg{width:15px;height:15px;stroke:#044776;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .bc-info{display:flex;flex-direction:column;gap:1px;}
+  .bc-label{font-size:0.6rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(4,71,118,0.45);}
+  .bc-value{font-size:0.86rem;font-weight:400;color:#0A1E33;}
+  .bc-cta{padding:1.25rem 2rem 1.5rem;display:flex;flex-direction:column;gap:0.6rem;}
+  .bc-btn{display:flex;align-items:center;justify-content:center;gap:0.55rem;width:100%;padding:0.9rem 1.5rem;color:#FEFEFE;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;border:none;border-radius:10px;cursor:pointer;transition:background 0.18s,transform 0.12s;text-decoration:none;}
+  .bc-btn:hover{transform:translateY(-1px);}
+  .bc-btn:active{transform:translateY(0);}
+  .bc-btn svg{width:15px;height:15px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+  .bc-btn-contact{background:#065A96;box-shadow:0 4px 16px rgba(4,71,118,0.2);}
+  .bc-btn-contact:hover{background:#044776;}
+  .bc-btn-contact svg{stroke:#FEFEFE;}
+  .bc-btn-li{background:#FEFEFE;border:1.5px solid rgba(4,71,118,0.15);color:#044776;box-shadow:0 2px 8px rgba(4,71,118,0.08);justify-content:space-between;padding:0.75rem 1rem;}
+  .bc-btn-li:hover{background:#E8F0F7;border-color:rgba(4,71,118,0.25);}
+  .bc-btn-li-inner{display:flex;align-items:center;gap:0.55rem;}
+  .bc-btn-li-label{font-size:0.6rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(4,71,118,0.45);display:block;margin-bottom:1px;}
+  .bc-btn-li-name{font-size:0.82rem;font-weight:700;color:#044776;font-family:'Poppins',sans-serif;display:block;letter-spacing:0.02em;}
+  .bc-li-icon{width:32px;height:32px;border-radius:7px;background:#0A66C2;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .bc-li-icon svg{width:16px;height:16px;fill:#FEFEFE;}
+  .bc-arrow{width:14px;height:14px;stroke:#044776;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0.4;}
+  .bc-li-divider{height:1px;background:rgba(4,71,118,0.07);margin:0.1rem 0;}
+  .bc-footer{background:#044776;padding:0.75rem 2rem;font-size:0.6rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:rgba(232,240,247,0.5);text-align:center;border-radius:0 0 16px 16px;}
+  .bc-footer span{color:#EA3A2C;}
+  .bc-toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(12px);background:#044776;color:#FEFEFE;font-family:'Inter',sans-serif;font-size:0.78rem;font-weight:500;padding:0.65rem 1.2rem;border-radius:100px;border:1px solid rgba(234,58,44,0.4);opacity:0;pointer-events:none;transition:opacity 0.25s,transform 0.25s;z-index:99;white-space:nowrap;}
+  .bc-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+
+<div class="bc-root">
+  <div class="bc-card">
+    <div class="bc-header">
+      <div class="bc-logo">ODB <span>PAY</span></div>
+      <div class="bc-tagline">Digital Card</div>
+    </div>
+    <div class="bc-stripe"></div>
+    <div class="bc-identity">
+      <div class="bc-accent">
+        <div class="bc-accent-navy"></div>
+        <div class="bc-accent-red"></div>
+      </div>
+      <div class="bc-name">Utku Ogrendil</div>
+      <div class="bc-title">Managing Partner</div>
+    </div>
+    <div class="bc-contacts">
+      <a class="bc-row" href="tel:+40746269135">
+        <div class="bc-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.21 11a19.79 19.79 0 01-3.07-8.67A2 2 0 012.11 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <div class="bc-info"><span class="bc-label">Telefon</span><span class="bc-value">+40 746 269 135</span></div>
+      </a>
+      <a class="bc-row" href="mailto:utku.ogrendil@odbpay.ro">
+        <div class="bc-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div class="bc-info"><span class="bc-label">Email</span><span class="bc-value">utku.ogrendil@odbpay.ro</span></div>
+      </a>
+      <a class="bc-row" href="https://www.odbpay.ro" target="_blank" rel="noopener">
+        <div class="bc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+        <div class="bc-info"><span class="bc-label">Website</span><span class="bc-value">www.odbpay.ro</span></div>
+      </a>
+    </div>
+
+    <div class="bc-cta">
+      <!-- Adaugă la contacte -->
+      <button class="bc-btn bc-btn-contact" onclick="dlVCard()">
+        <svg viewBox="0 0 24 24" style="stroke:#FEFEFE"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+        Adaugă la contacte
+      </button>
+
+      <div class="bc-li-divider"></div>
+
+      <!-- LinkedIn Utku -->
+      <a class="bc-btn bc-btn-li" href="https://www.linkedin.com/in/utkuogrendil/" target="_blank" rel="noopener">
+        <div class="bc-btn-li-inner">
+          <div class="bc-li-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <div>
+            <span class="bc-btn-li-label">LinkedIn</span>
+            <span class="bc-btn-li-name">Utku Ogrendil</span>
+          </div>
+        </div>
+        <svg class="bc-arrow" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+
+      <!-- LinkedIn ODB PAY -->
+      <a class="bc-btn bc-btn-li" href="https://www.linkedin.com/company/odbpay/" target="_blank" rel="noopener">
+        <div class="bc-btn-li-inner">
+          <div class="bc-li-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <div>
+            <span class="bc-btn-li-label">LinkedIn</span>
+            <span class="bc-btn-li-name">ODB PAY</span>
+          </div>
+        </div>
+        <svg class="bc-arrow" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+
+    </div>
+
+    <div class="bc-footer">ACCEPT. <span>·</span> PROCESS. <span>·</span> GROW.</div>
+  </div>
+</div>
+
+<div class="bc-toast" id="bc-toast">Contact salvat ✓</div>
+
+<script>
+function dlVCard(){
+  const vcf=['BEGIN:VCARD','VERSION:3.0','FN:Utku Ogrendil','N:Ogrendil;Utku;;;','ORG:ODB PAY','TITLE:Managing Partner','TEL;TYPE=CELL:+40746269135','EMAIL;TYPE=WORK:utku.ogrendil@odbpay.ro','URL:https://www.odbpay.ro','END:VCARD'].join('\r\n');
+  const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([vcf],{type:'text/vcard;charset=utf-8'})),download:'Utku_Ogrendil_ODBPAY.vcf'});
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  const t=document.getElementById('bc-toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+</script>
